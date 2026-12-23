@@ -1,0 +1,12 @@
+[package]
+name = "sentinel"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[dependencies]
+dotenv-ng = { version = "1.0.0", features = ["macros"] }
+poise = { git = "https://github.com/serenity-rs/poise.git", branch = "next", version = "0.7.1" }
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "sync"] }
+tracing = { version = "0.1.45", features = ["log"] }
+tracing-subscriber = { version = "0.3.24", features = ["std", "fmt"] }
