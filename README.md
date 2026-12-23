@@ -16,8 +16,6 @@ O projeto está sendo feito em Rust, utilizando a biblioteca [serenity](https://
 
 → Gerenciamento de tarefas da equipe
 
-→ Gerenciamento de notas sobre usuários
-
 ## Configuração
 
 Copie o arquivo `.env.example` para `.env`:
