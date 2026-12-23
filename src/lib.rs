@@ -18,7 +18,7 @@ async fn on_ready(
     ready: &poise::serenity_prelude::Ready,
     framework: &poise::Framework<Data, Error>,
 ) -> Result<Data, Error> {
-    // dbg!(ready);
+    tracing::debug!("{:?}", ready);
     let guild_id = GUILD_ID.parse().expect("GUILD_ID must be numbers only");
     let guild_id = GuildId::new(guild_id);
     poise::builtins::register_in_guild(ctx, &framework.options().commands, guild_id).await?;
@@ -28,9 +28,9 @@ async fn on_ready(
 
 async fn event_handler(
     _framework: poise::FrameworkContext<'_, Data, Error>,
-    _event: &poise::serenity_prelude::FullEvent,
+    event: &poise::serenity_prelude::FullEvent,
 ) -> Result<(), Error> {
-    // dbg!(event.to_owned());
+    tracing::debug!("{:?}", event.to_owned());
     Ok(())
 }
 
