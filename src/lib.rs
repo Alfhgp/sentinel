@@ -4,6 +4,8 @@ use poise::serenity_prelude::{ClientBuilder, GatewayIntents, GuildId};
 
 const GUILD_ID: &str = dotenv::dotenv!("GUILD_ID");
 
+mod commands;
+
 pub struct Data {}
 
 pub type Error = Box<dyn std::error::Error + Send + Sync>;
@@ -47,7 +49,7 @@ fn prefix_options() -> poise::PrefixFrameworkOptions<Data, Error> {
 }
 
 fn build_framework() -> poise::Framework<Data, Error> {
-    let commands = vec![];
+    let commands = vec![commands::experimental::ping()];
     let prefix_options = prefix_options();
 
     poise::Framework::builder()
