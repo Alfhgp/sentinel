@@ -9,7 +9,7 @@ const DATABASE_URL: &str = dotenv::dotenv!("DATABASE_URL");
 mod commands;
 
 pub struct Data {
-    pub pool: Arc<SqlitePool>,
+    pub pool: SqlitePool,
 }
 
 pub type Error = Box<dyn std::error::Error + Send + Sync>;
@@ -35,10 +35,7 @@ async fn on_ready(
     let guild_id = GuildId::new(guild_id);
     poise::builtins::register_in_guild(ctx, &framework.options().commands, guild_id).await?;
     tracing::info!(guild_id = %guild_id, "Bot {} is ready!", ready.user.tag());
-
-    Ok(Data {
-        pool: Arc::new(pool),
-    })
+    Ok(Data { pool })
 }
 
 async fn event_handler(
@@ -62,7 +59,11 @@ fn prefix_options() -> poise::PrefixFrameworkOptions<Data, Error> {
 }
 
 fn build_framework() -> poise::Framework<Data, Error> {
-    let commands = vec![commands::experimental::ping()];
+    let commands = vec![
+        commands::experimental::ping(),
+        commands::experimental::sqlite(),
+    ];
+
     let prefix_options = prefix_options();
 
     poise::Framework::builder()
