@@ -1,12 +1,16 @@
 use std::{sync::Arc, time::Duration};
 
 use poise::serenity_prelude::{ClientBuilder, GatewayIntents, GuildId};
+use sqlx::SqlitePool;
 
 const GUILD_ID: &str = dotenv::dotenv!("GUILD_ID");
+const DATABASE_URL: &str = dotenv::dotenv!("DATABASE_URL");
 
 mod commands;
 
-pub struct Data {}
+pub struct Data {
+    pub pool: Arc<SqlitePool>,
+}
 
 pub type Error = Box<dyn std::error::Error + Send + Sync>;
 pub type Context<'a> = poise::Context<'a, Data, Error>;
@@ -21,11 +25,20 @@ async fn on_ready(
     framework: &poise::Framework<Data, Error>,
 ) -> Result<Data, Error> {
     tracing::debug!("{:?}", ready);
+
+    let pool = SqlitePool::connect(DATABASE_URL)
+        .await
+        .expect("Failed to connect to the database");
+
+    tracing::info!("Database is ready!");
     let guild_id = GUILD_ID.parse().expect("GUILD_ID must be numbers only");
     let guild_id = GuildId::new(guild_id);
     poise::builtins::register_in_guild(ctx, &framework.options().commands, guild_id).await?;
     tracing::info!(guild_id = %guild_id, "Bot {} is ready!", ready.user.tag());
-    Ok(Data {})
+
+    Ok(Data {
+        pool: Arc::new(pool),
+    })
 }
 
 async fn event_handler(

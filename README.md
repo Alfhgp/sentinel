@@ -29,6 +29,7 @@ E preencha as variáveis de ambiente:
 ```dotenv
 DISCORD_TOKEN=SEU TOKEN AQUI
 GUILD_ID=ID DO SERVIDOR AQUI
+DATABASE_URL=sqlite://path/to/file.db
 ```
 
 ## Compilando

@@ -7,6 +7,7 @@ license = "MIT"
 [dependencies]
 dotenv-ng = { version = "1.0.0", features = ["macros"] }
 poise = { git = "https://github.com/serenity-rs/poise.git", branch = "next", version = "0.7.1" }
+sqlx = { version = "0.9.1", features = ["runtime-tokio", "sqlite", "derive", "macros"] }
 tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "sync"] }
 tracing = { version = "0.1.45", features = ["log"] }
 tracing-subscriber = { version = "0.3.24", features = ["std", "fmt"] }
